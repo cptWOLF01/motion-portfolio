@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try {
+ const selected = new URLSearchParams(location.search).get('theme') || localStorage.getItem('hm-theme')
+ if(selected === 'light') document.documentElement.dataset.theme = 'light'
+} catch {}
+</script>
+<link rel="icon" type="image/svg+xml" href="./hm.svg">
+<title>Himanshu Mahire — Beyond your dreams</title>
+<link rel="stylesheet" href="./src/styles/style.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="./index.html#home" aria-label="Himanshu Mahire — Home"><svg viewBox="0 0 817 344" width="76" fill="currentColor" aria-label="HM" role="img"><path d="M127 0H240L192 126H259L307 0H422L293 344H180L228 212H160L111 344H0ZM442 0H561L566 135L677 0H798L673 344H564L623 184L501 333L484 184L426 344H316Z"/><circle cx="763" cy="289" r="53" fill="var(--orange)"/></svg></a>
+<div>
+<button id="tilt" hidden>Enable tilt</button>
+<button id="sound" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="label">Sound off</span></button>
+<button id="theme" type="button" aria-label="Switch to light mode">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+  <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+  <path class="moon" d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/>
+ </svg>
+</button>
+<button id="replay" title="Replay intro" aria-label="Replay intro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+</div><nav aria-label="Main"><a href="./index.html#home">Home</a><a href="./about.html">About</a><a href="./work.html">Work</a><a href="./contact.html">Contact</a><a href="./resume.html">Resume</a><a href="https://himanshu-mahire-arcade.vercel.app/" target="_blank" rel="noopener">Arcade</a></nav></header>
+<main>
+<div id="keyboard" aria-hidden="true"></div>
+<section>
+<div id="loader"><strong>1%</strong><div id="track" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100"><b></b></div></div>
+<p>Beyond your dreams</p>
+<h1 aria-label="Himanshu Mahire"><span></span></h1>
+</section>
+<div id="hero" aria-hidden="true"><small>Hey, I’m</small><div>HIMANSHU</div><div>MAHIRE</div></div>
+<div id="hint">give it a spin <svg viewBox="0 0 54 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 32Q12 -9 43 19M42 6L45 21L29 22"/></svg></div>
+<div id="home-intro">
+ <div class="home-role">Software Developer &amp; Game Developer</div>
+ <p>I’m a developer and designer from <em>Pune, India</em>. I build interactive software, games and web experiences that bring together <em>technology, creativity and play.</em></p>
+ <ul aria-label="Specialties">
+  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>Full Stack</li>
+  <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M14 26h4"/></svg>Mobile Apps</li>
+  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7h12q5 0 6 6l2 10q0 6-5 3l-5-5h-8l-5 5q-5 3-5-3l2-10q1-6 6-6Z M8 14h6m-3-3v6m9-2h.4M24 12h.4"/></svg>Game Development</li>
+  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3Q17 14 28 16 17 18 15 29 13 18 2 16 13 14 15 3Zm11 0v6m-3-3h6"/></svg>Exploring AI</li>
+ </ul>
+ <button type="button" class="explore">SCROLL TO EXPLORE
+  <svg viewBox="0 0 24 20" aria-hidden="true" stroke-linejoin="round"><path d="m5 3 7 7 7-7M5 10l7 7 7-7"/></svg>
+ </button>
+</div>
+<article id="about" aria-label="About me">
+I’m a <em>Software Developer</em> <img src="./node_modules/devicon/icons/java/java-original.svg" alt=""> and <em>Game Developer</em> <img class="unity" src="./node_modules/devicon/icons/unity/unity-plain.svg" alt=""> based in <svg viewBox="0 0 24 24" stroke="var(--orange)" fill="none" stroke-width="2"><path d="M12 22Q4 13 4 9a8 8 0 0 1 16 0q0 4-8 13Z"/><circle cx="12" cy="9" r="3"/></svg> Pune, India. My journey started at the age of 10 with a love for video games and a growing curiosity about how they were built. Today, I explore the world of <img src="./node_modules/devicon/icons/react/react-original.svg" alt=""> <mark>web development</mark>, <img src="./node_modules/devicon/icons/flutter/flutter-original.svg" alt=""> <mark>mobile applications</mark> and <em class="pink">artificial intelligence</em>. I enjoy designing systems, solving complex problems and creating experiences that feel intuitive and engaging. Beyond the screen, you’ll find me competing in hackathons, playing <svg viewBox="0 0 24 24" stroke="var(--orange)" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7l5 4-2 6H9l-2-6zM12 7V2M7 11l-5-1m20 0-5 1m-8 6-3 3m9-3 3 3"/></svg> football or exploring my next big idea. I’m constantly learning, experimenting and pushing my limits. For me, <em>building software</em> is where creativity meets engineering and <em class="pink">imagination becomes reality.</em>
+</article>
+</main>
+<div id="space"></div>
+<div id="work" role="main" aria-label="Selected work" hidden></div>
+
+<div id="resume" hidden><h2>Resume<span>.</span></h2>
+ <a href="./Himanshu-Mahire-Resume.pdf" download>Download PDF ↓</a>
+ <a href="./Himanshu-Mahire-Resume.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+ <div class="resume-preview" aria-label="Résumé preview"></div>
+</div>
+<footer id="contact">
+ <div class="panel">
+ <div class="links">
+  <a class="hello" href="mailto:himanshum9199@gmail.com"><small>Let’s make something</small>Say Hello!<span>↗</span></a>
+  <div class="social"><small>Menu</small>
+   <a href="https://www.linkedin.com/in/himanshu-mahire-376995363/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+   <a href="https://github.com/cptWOLF01" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+   <a href="./Himanshu-Mahire-Resume.pdf" download>Resume <span>↓</span></a>
+  </div>
+  <a class="arcade" href="https://himanshu-mahire-arcade.vercel.app/" target="_blank" rel="noopener"><img src="./arcade-reference.webp" alt="Himanshu’s gaming arcade"><span>Arcade ↗</span></a>
+ </div>
+ <div class="address"><a href="mailto:himanshum9199@gmail.com">himanshum9199@gmail.com</a><span>Based in Pune, India</span><a href="tel:+919028656429">+91 9028656429</a></div>
+ </div>
+ <div class="signature">Himanshu Mahire</div>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "name": "motion-portfolio",
+  "version": "1.0.0",
+  "description": "Himanshu Mahire’s interactive developer portfolio with a 3D keyboard and scroll-driven project stories.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "export:keyboard": "node scripts/export.mjs"
+  },
+  "author": "Himanshu Mahire",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "devicon": "^2.18.0",
+    "matter-js": "^0.20.0",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true
+}

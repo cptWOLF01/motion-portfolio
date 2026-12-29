@@ -1,0 +1,799 @@
+{
+  "pothole": {
+    "id": "pothole",
+    "title": "From repeated sightings to one report",
+    "desc": "Verify dashcam sightings, map hazards and compare routes using a road quality index.",
+    "tags": [
+      "Python",
+      "YOLO",
+      "OpenCV",
+      "GPS"
+    ],
+    "categories": [
+      "AI / ML",
+      "Systems"
+    ],
+    "game": "Road Patrol",
+    "hint": "Spot the pothole on each stretch of road.",
+    "badge": "Key2Nirman · 2nd place",
+    "repo": "Pothole-Detection-Dash-Cam",
+    "metric": "0–100",
+    "unit": "Road quality index",
+    "problem": "A single road defect can appear in dozens of frames. Counting each sighting separately would make that road look worse and send repair crews back to the same spot.",
+    "build": "The Python pipeline reads timestamped frames and prepares them with OpenCV. For 360° footage it can split a panorama into perspective views. YOLO finds candidate defects, and an overlap check removes duplicate sightings across views.",
+    "detail": "A timestamp connects the detection to a nearby recorded GPS fix or the current live fix. The position is approximate. When posting a candidate fails, a local queue keeps it for a later upload.",
+    "result": "The Key2Nirman project went further. We used depth estimates to grade severity, mapped verified hazards and combined pothole counts with road condition into a 0–100 index for comparing routes, including ambulance trips.",
+    "next": "The linked repository covers detection and reporting. To validate the wider routing system, compare estimates with measured depths and check how often repeated drives place the same defect at the same location.",
+    "layers": [
+      [
+        "Capture",
+        "Frame source",
+        "Tags each image with a time and source ID.",
+        "GPS input",
+        "Reads a recorded track or a live receiver."
+      ],
+      [
+        "Image preparation",
+        "OpenCV",
+        "Prepares a conventional frame for inference.",
+        "360° projection",
+        "Builds perspective views for panoramic input."
+      ],
+      [
+        "Candidate boxes",
+        "YOLO detector",
+        "Returns boxes and confidence scores per view.",
+        "Overlap filter",
+        "Merges duplicate sightings across overlapping views."
+      ],
+      [
+        "Track confirmation",
+        "Box matching",
+        "Compares box overlap across frames to maintain track IDs.",
+        "Hit counter",
+        "Emits a track once when it reaches the configured hit threshold."
+      ],
+      [
+        "Location and delivery",
+        "GPS association",
+        "Uses the latest detection time to estimate a position.",
+        "HTTP client + offline queue",
+        "Sends track ID, location, confidence, time and source. Stores failed submissions locally."
+      ]
+    ],
+    "actors": [
+      "Camera",
+      "Pipeline",
+      "Tracker",
+      "GPS",
+      "API"
+    ],
+    "steps": [
+      "01|Submit the latest timestamped frame",
+      "12|Pass detection boxes after view processing",
+      "21|Return no new track while evidence accumulates",
+      "01|Submit another frame of the same road section",
+      "12|Match new boxes against active tracks",
+      "21|Return a newly confirmed track with its history",
+      "13|Request a fix for the last detection time",
+      "31|Return the nearest recorded fix or current live fix",
+      "14|Post the geolocated candidate",
+      "41|Confirm delivery",
+      "14|Retry pending candidates from the offline queue"
+    ],
+    "flow": [
+      [
+        "Read a frame",
+        "Is this panoramic footage?",
+        "Project views, run YOLO and merge overlaps.",
+        "Run YOLO on the prepared frame. Rejoin at tracking."
+      ],
+      [
+        "Update tracks",
+        "New confirmation?",
+        "Take the last detection from this track.",
+        "Wait for the next frame. Already confirmed tracks stay silent."
+      ],
+      [
+        "Locate the sighting",
+        "GPS fix available?",
+        "Estimate latitude and longitude.",
+        "Use the current fallback of (0, 0). Continue to submission."
+      ],
+      [
+        "Post candidate",
+        "Did the request succeed?",
+        "Flush pending uploads and continue capture.",
+        "Queue locally. Retry at startup or after a later successful post."
+      ]
+    ],
+    "note": "A confidence score describes the detection. Depth and road quality belong to the wider project. Missing GPS currently produces zero coordinates, so those records need review before mapping.",
+    "projectTitle": "POTHOLE DETECTION & ROAD QUALITY"
+  },
+  "health": {
+    "id": "health",
+    "title": "From symptom entry to a consultation request",
+    "desc": "Explore possible matches across 30+ conditions and book a doctor’s appointment through a chatbot.",
+    "tags": [
+      "AI",
+      "Chatbot",
+      "Healthcare"
+    ],
+    "categories": [
+      "AI / ML",
+      "Web"
+    ],
+    "game": "Clinic Pairs",
+    "hint": "Flip the tiles to match five pairs of clinic symbols.",
+    "badge": "VIT InnoHack 2.0 · Top 30",
+    "metric": "30+",
+    "unit": "Conditions covered",
+    "problem": "Someone with several symptoms may struggle to describe them or decide how to arrange a consultation. We wanted one place to collect that information and connect the user with a doctor.",
+    "build": "A conversational interface collects symptoms. The prediction component compares the reported symptoms across more than 30 conditions. The interface presents possible matches with probability estimates and gives access to suggested remedies and appointment booking.",
+    "detail": "Several conditions can share the same symptom. A ranked result can help organize a conversation, but its score alone cannot establish a diagnosis. Keeping appointment booking available lets users seek a professional assessment.",
+    "result": "The project reached the top 30 at VIT InnoHack 2.0. The demonstration connected symptom entry, prediction, chatbot support and an online booking option in one journey.",
+    "next": "Before clinical use, evaluate how well the probability estimates match real outcomes and review privacy, consent and advice with healthcare professionals.",
+    "layers": [
+      [
+        "User interaction",
+        "Chat interface",
+        "Collects a description of the symptoms the user wants to explore.",
+        "Review step",
+        "Lets the user check the information before requesting results."
+      ],
+      [
+        "Prediction",
+        "Symptom profile",
+        "Represents the submitted symptoms as input to the predictor.",
+        "Condition comparison",
+        "Compares the profile with the supported set of 30+ conditions."
+      ],
+      [
+        "Result presentation",
+        "Probability analysis",
+        "Orders possible matches using model estimates.",
+        "Chatbot support",
+        "Provides context for the results and follow-up questions."
+      ],
+      [
+        "Next actions",
+        "Information view",
+        "Presents the project’s remedy information alongside the results.",
+        "Appointment entry",
+        "Offers a separate route to request a consultation."
+      ],
+      [
+        "Booking",
+        "Appointment choice",
+        "Collects the desired doctor and appointment time.",
+        "Booking status",
+        "Distinguishes an accepted booking from a request that needs a different time."
+      ]
+    ],
+    "actors": [
+      "User",
+      "Chat",
+      "Predictor",
+      "Booking",
+      "Schedule"
+    ],
+    "steps": [
+      "01|Enter symptoms and review the summary",
+      "12|Submit the symptom profile for comparison",
+      "21|Return possible matches and estimated scores",
+      "10|Present the ranked results and follow-up options",
+      "03|Open the appointment option",
+      "34|Request available times for the chosen doctor",
+      "43|Return appointment options",
+      "30|Show the available times",
+      "03|Select a time and submit a booking request",
+      "34|Request the selected slot",
+      "43|Return the booking status",
+      "30|Display confirmation or offer another time"
+    ],
+    "flow": [
+      [
+        "Review symptoms",
+        "Enough information to submit?",
+        "Request a comparison.",
+        "Return to symptom entry for more detail."
+      ],
+      [
+        "Read prediction response",
+        "Results available?",
+        "Display ranked possibilities and context.",
+        "Show that no result is available. Keep the consultation option accessible."
+      ],
+      [
+        "Choose next action",
+        "Request an appointment?",
+        "Open the booking view.",
+        "Continue the conversation or finish."
+      ],
+      [
+        "Select doctor and time",
+        "Booking accepted?",
+        "Show the confirmed appointment details.",
+        "Refresh options and invite another selection."
+      ]
+    ],
+    "note": "The booking exchange illustrates one possible integration. The model type, calibration and scheduling provider are undocumented. Prediction scores are not diagnoses.",
+    "projectTitle": "AI HEALTHCARE & SYMPTOM CHECKER"
+  },
+  "ticket": {
+    "id": "ticket",
+    "title": "Creating and publishing a seating plan",
+    "desc": "Organizers can easily create custom venue layouts for up to 10,000 seats. Visitors can preview the stage from each seat in a 3D stadium.",
+    "tags": [
+      "Java",
+      "3D stadium",
+      "Express",
+      "Prisma",
+      "PostgreSQL"
+    ],
+    "categories": [
+      "Web",
+      "Systems",
+      "3D",
+      "SQL",
+      "Java"
+    ],
+    "game": "Box Office",
+    "hint": "Tap seats to compare the view, then confirm the requested seat.",
+    "repo": "ticket-system",
+    "metric": "10,000",
+    "unit": "Seat limit per event",
+    "problem": "A seat label tells you where to sit, but how much of the stage will you actually see? Organizers need a seating plan that fits the event, whether the stage is at one end of the venue or in the middle.",
+    "build": "Organizers can easily create a custom venue layout for each event, review the seating plan and publish it when ready. Visitors can select a seat in a 3D stadium and compare its sightline with nearby seats. The portfolio game illustrates this with a simplified stage and four seating rows. On the server, Express checks identity and role before allowing organizers or admins to create an event. The default seat generator validates the capacity and labels seats in rows of ten. A twelve-seat event ends with B1 and B2.",
+    "detail": "Prisma writes the event and its seats inside one PostgreSQL transaction. If seat insertion fails, the draft rolls back too. Publishing is a separate request with a permission check.",
+    "result": "The public event list filters for published records. Visitors can open a listing and fetch its seats, while the organizer controls when a draft goes live.",
+    "next": "One improvement would be to save custom layouts as reusable templates for recurring events. A useful next test is two visitors trying to hold the last seat at the same instant.",
+    "layers": [
+      [
+        "Entry points",
+        "Organizer console",
+        "Creates a custom venue layout and sets the event details and capacity.",
+        "Visitor view",
+        "Requests published events and seat lists by event ID."
+      ],
+      [
+        "3D seat preview",
+        "Seat selection",
+        "Choose a row and seat to compare sightlines.",
+        "Illustrative camera",
+        "The portfolio demo changes the viewpoint and viewing height to match the selection."
+      ],
+      [
+        "Express routes",
+        "Protected writes",
+        "Creation and publication require authentication and an organizer or admin role.",
+        "Public reads",
+        "List, detail and seat queries filter by publication status."
+      ],
+      [
+        "Event controller",
+        "Input checks",
+        "Validates dates and a capacity of 1–10,000 seats.",
+        "Ownership check",
+        "Only the event owner or an admin can publish."
+      ],
+      [
+        "Prisma transaction",
+        "Event record",
+        "Creates a draft linked to the organizer.",
+        "Seat batch",
+        "The default generator creates ten labels per full row and inserts the records together."
+      ],
+      [
+        "PostgreSQL",
+        "Draft inventory",
+        "The draft and its seats commit together or roll back together.",
+        "Published inventory",
+        "Changing the event status exposes its existing seats to readers."
+      ]
+    ],
+    "actors": [
+      "Owner",
+      "API",
+      "Prisma",
+      "Postgres",
+      "Visitor"
+    ],
+    "steps": [
+      "01|Submit an event with a 12-seat layout",
+      "12|After role and input checks, start a transaction",
+      "23|Insert a draft linked to the organizer",
+      "32|Return the event ID",
+      "23|Insert seats A1–A10 and B1–B2 against that ID",
+      "32|Return the event and seat records",
+      "21|Complete the transaction",
+      "10|Respond with HTTP 201 and draft details",
+      "01|Request publication for this event ID",
+      "12|Fetch the owner, check permissions and update status",
+      "21|Return the published event",
+      "10|Confirm publication",
+      "41|Request the seat list by event ID",
+      "12|Check publication and fetch the seat records",
+      "21|Return the matching inventory",
+      "14|Show seat labels and total count"
+    ],
+    "flow": [
+      [
+        "Create event",
+        "Authenticated organizer or admin?",
+        "Check the request body.",
+        "Deny the write before it reaches the controller."
+      ],
+      [
+        "Validate inputs",
+        "Required fields, dates and seat count valid?",
+        "Build the draft and seat list.",
+        "Return HTTP 400. Correct the input before retrying."
+      ],
+      [
+        "Write inventory",
+        "Both writes successful?",
+        "Commit the draft and return HTTP 201.",
+        "Roll back the transaction and return HTTP 500."
+      ],
+      [
+        "Publish by ID",
+        "Does the event exist?",
+        "Check the requester against the owner.",
+        "Return HTTP 404 for a missing event. An invalid ID returns 400."
+      ],
+      [
+        "Authorize publish",
+        "Owner or admin?",
+        "Set PUBLISHED. Public queries can now find the seats.",
+        "Return HTTP 403 and leave the status unchanged."
+      ]
+    ],
+    "note": "The transaction protects event creation. It does not reserve a seat for a buyer. Concurrent holds and checkout are separate design problems.",
+    "projectTitle": "EVENT TICKETING SYSTEM"
+  },
+  "ble": {
+    "id": "ble",
+    "title": "From a roadside signal to a driver warning",
+    "desc": "Warn approaching drivers about nearby danger zones using low-energy beacons with a reported range of 50–100 metres.",
+    "tags": [
+      "BLE",
+      "Mobile",
+      "Real-time alerts"
+    ],
+    "categories": [
+      "Mobile",
+      "Systems"
+    ],
+    "game": "Signal Sprint",
+    "hint": "Wait for the warning, then tap Brake. Early taps cost a heart.",
+    "metric": "< 2 s",
+    "unit": "Reported alert latency",
+    "problem": "A driver approaching a blind bend has a short window to react. A warning delivered after entering the danger zone loses much of its value.",
+    "build": "We placed Bluetooth Low Energy beacons at danger zones. A nearby receiver picks up the local signal and the navigation interface warns the driver about the upcoming hazard. The project also flags speeding vehicles.",
+    "detail": "Range and delay have to be considered together. In an illustrative example, a vehicle moving at 15 metres per second covers 30 metres in two seconds. That travel time matters when the signal first appears near the short end of the range.",
+    "result": "We recorded alerts in under two seconds with a reported operating range of 50–100 metres. Those figures describe the project tests and may vary with positioning, obstructions and receiver hardware.",
+    "next": "Repeat the approach at different speeds and beacon placements. Record first reception, warning time and missed alerts separately to see where delays occur.",
+    "layers": [
+      [
+        "Roadside context",
+        "Hazard location",
+        "A danger zone defines where an approaching driver needs a warning.",
+        "BLE beacon",
+        "Makes a short-range signal available near that location."
+      ],
+      [
+        "Reception",
+        "Nearby receiver",
+        "Listens for a local beacon transmission.",
+        "Zone identification",
+        "Associates the detected signal with the relevant hazard."
+      ],
+      [
+        "Decision inputs",
+        "Zone context",
+        "Determines whether an approaching vehicle is near a known danger zone.",
+        "Speed context",
+        "Represents the speeding condition separately from beacon proximity."
+      ],
+      [
+        "Driver interface",
+        "Hazard alert",
+        "Communicates the presence of the upcoming danger zone.",
+        "Speed warning",
+        "Adds a speeding warning when applicable."
+      ],
+      [
+        "Evaluation",
+        "Range",
+        "Compare the first received signal with distance from the beacon.",
+        "Delay",
+        "Compare the reception time with the time the warning appears."
+      ]
+    ],
+    "actors": [
+      "Beacon",
+      "Receiver",
+      "Rules",
+      "Display",
+      "Driver"
+    ],
+    "steps": [
+      "01|Broadcast a signal near the danger zone",
+      "12|Pass the recognized zone to the warning logic",
+      "23|Request a danger-zone warning",
+      "34|Present the warning to the driver",
+      "12|Provide updated approach context",
+      "23|If speeding is detected, add a speed warning",
+      "34|Display the updated warning",
+      "12|Report that the zone is no longer active",
+      "23|End the warning for this zone",
+      "34|Restore the normal navigation display"
+    ],
+    "flow": [
+      [
+        "Monitor surroundings",
+        "Signal received?",
+        "Check which zone it represents.",
+        "Keep scanning. Absence of a signal cannot establish road safety."
+      ],
+      [
+        "Identify beacon",
+        "Known danger zone?",
+        "Prepare the zone warning.",
+        "Ignore the unrecognized signal and resume scanning."
+      ],
+      [
+        "Assess the approach",
+        "Speeding condition present?",
+        "Include the speed warning.",
+        "Show the zone warning alone."
+      ],
+      [
+        "Update navigation",
+        "Still in the zone?",
+        "Keep the warning active and reassess the context.",
+        "Clear this warning and resume scanning."
+      ]
+    ],
+    "note": "This is an illustrative alert lifecycle. The radio payload, speed source and criteria for leaving a zone are unspecified. The reported range and latency describe project tests.",
+    "projectTitle": "ROAD SAFETY NAVIGATION (BLE)"
+  },
+  "site": {
+    "id": "site",
+    "title": "From a cabinet selection to a playable scene",
+    "desc": "Explore a 3D arcade room and six scrolling worlds with pixel art, sound and playable projects.",
+    "tags": [
+      "React",
+      "Three.js",
+      "GSAP",
+      "Tailwind"
+    ],
+    "categories": [
+      "Web",
+      "3D"
+    ],
+    "game": "Echo Arcade",
+    "hint": "Watch the glowing pads. Repeat the pattern in order.",
+    "repo": "Retro-arcade-potfoio",
+    "metric": "7",
+    "unit": "Playable project cards",
+    "problem": "The arcade needs to reward exploration while letting someone looking for a specific project reach the engineering details quickly.",
+    "build": "React switches between the 3D room, loading screen, pixel dissolve and portfolio. A skip action takes a shorter path through the transition. Individual case studies also have direct links that bypass the opening scene.",
+    "detail": "Small canvas scenes share a runner that translates pointer positions into sprite coordinates. IntersectionObserver pauses drawing outside the viewport. A capped time step helps prevent objects jumping across the screen when a tab resumes.",
+    "result": "Project data connects each case study to its game. Readers can open the technical diagrams without playing, or stay on the card and try a challenge. GSAP handles stepped reveals and Lenis handles scrolling in the main world.",
+    "next": "Profile the 3D entry on low-power phones. Measure time to the first usable control separately from the time it takes every visual effect to load.",
+    "layers": [
+      [
+        "Browser entry",
+        "React root",
+        "Installs pixel cursors, loads the font and mounts the app.",
+        "URL selection",
+        "Project links open a case study. Return links select a card."
+      ],
+      [
+        "Presentation",
+        "Arcade room",
+        "The 3D entrance offers cabinet selection and a skip action.",
+        "Phase state",
+        "Room, loading, dissolve and open determine which components are mounted."
+      ],
+      [
+        "Portfolio world",
+        "Scrolling",
+        "Lenis and GSAP coordinate smooth scrolling and stepped reveals.",
+        "World 2",
+        "Project metadata selects the case study link, game and instructions."
+      ],
+      [
+        "Game engines",
+        "Canvas scenes",
+        "A frame loop maps pointer input to low-resolution coordinates.",
+        "React puzzles",
+        "Local state tracks shuffled tiles, solved matches and move counts."
+      ],
+      [
+        "Feedback",
+        "Score store",
+        "Game events update a shared score observed by the HUD.",
+        "Audio",
+        "Interaction handlers request coin and click sounds through the sound library."
+      ]
+    ],
+    "actors": [
+      "Player",
+      "App",
+      "Card",
+      "Canvas",
+      "Store"
+    ],
+    "steps": [
+      "01|Choose a cabinet in the room",
+      "12|Mount the portfolio as the dissolve begins",
+      "23|Initialize a scene in preview mode",
+      "32|Render an animated preview in the card",
+      "02|Press Start on the pothole game",
+      "23|Enable interaction through the live play flag",
+      "03|Tap a visible pothole",
+      "34|Award 100 points for a previously unreported hit",
+      "40|Refresh the score in the visible HUD",
+      "02|Exit the mini-game",
+      "23|Return the scene to preview mode"
+    ],
+    "flow": [
+      [
+        "Read the URL",
+        "Valid project parameter?",
+        "Render the case study and skip the room.",
+        "Check for a return link."
+      ],
+      [
+        "Route to portfolio",
+        "Returning to a known card?",
+        "Open the world and scroll to that card. Continue at the card choice.",
+        "Show the arcade room."
+      ],
+      [
+        "Enter the arcade",
+        "Skip requested?",
+        "Use the fast dissolve.",
+        "Run the loading screen before revealing the world."
+      ],
+      [
+        "Choose a project",
+        "Open the case study?",
+        "Navigate to the project URL.",
+        "Press Start to play in place."
+      ],
+      [
+        "Pick the engine",
+        "Canvas scene registered?",
+        "Use the animation loop. Pause drawing when hidden or offscreen.",
+        "Use a React puzzle. Track guesses until every tile is solved."
+      ]
+    ],
+    "note": "The case study and game are independent entry points. A reader can share a project URL without requiring the recipient to complete an arcade level.",
+    "projectTitle": "RETRO ARCADE PORTFOLIO"
+  },
+  "movie": {
+    "id": "movie",
+    "title": "Building the index and finding five films",
+    "desc": "Find five related movies by comparing genres, cast, directors and keywords.",
+    "tags": [
+      "Streamlit",
+      "Pandas",
+      "scikit-learn"
+    ],
+    "categories": [
+      "AI / ML",
+      "Web"
+    ],
+    "game": "Movie Match",
+    "hint": "Choose the film with the most tags in common with the reference film.",
+    "repo": "Movie-Recommendation-System",
+    "metric": "Top 5",
+    "unit": "Matches per title",
+    "problem": "A viewer knows one film they enjoyed but has no ratings history. How can a search surface related films using just that one choice?",
+    "build": "Pandas combines keywords, cast, genres and director into a text profile for each film. CountVectorizer removes English stop words and builds a vocabulary capped at 10,000 features. Each row records how often those terms occur.",
+    "detail": "Cosine similarity compares the direction of two feature vectors. Films that share a director and several cast members can match even when their titles have no words in common. The Streamlit app uses counts, with a TF-IDF option available in the model code.",
+    "result": "Selecting a title looks up its row of precomputed scores. The app ranks candidates, filters out the selected row by its index and displays five films.",
+    "next": "Doubling the catalogue quadruples the number of pairwise scores. Computing only the selected row would reduce memory usage. Showing release years could help distinguish films with identical titles.",
+    "layers": [
+      [
+        "Source data",
+        "Movie catalogue",
+        "Provides a title and a row identity for each film.",
+        "Feature columns",
+        "Keywords, cast, genres and director describe the content."
+      ],
+      [
+        "Text processing",
+        "Pandas",
+        "Combines the four fields into one profile per movie.",
+        "CountVectorizer",
+        "Removes English stop words and counts up to 10,000 terms."
+      ],
+      [
+        "Index construction",
+        "Sparse feature matrix",
+        "Each row represents one film. Columns represent vocabulary terms.",
+        "Cosine similarity",
+        "Compares row directions to produce a film-by-film score matrix."
+      ],
+      [
+        "Cached resources",
+        "Streamlit cache",
+        "Retains the data frame, similarity matrix and title list across reruns.",
+        "Title selector",
+        "Uses an alphabetical list of distinct titles."
+      ],
+      [
+        "Recommendation",
+        "Row lookup",
+        "Resolves the input to the first matching movie index.",
+        "Top five",
+        "Sorts scores, removes the selected index and looks up the remaining titles."
+      ]
+    ],
+    "actors": [
+      "Viewer",
+      "UI",
+      "Cache",
+      "Builder",
+      "Ranker"
+    ],
+    "steps": [
+      "01|Open the movie picker",
+      "12|Request the recommendation resources",
+      "23|On a cache miss, load the catalogue and build the index",
+      "32|Return data frame, score matrix and title list",
+      "21|Supply cached resources to the interface",
+      "10|Display the searchable title list",
+      "01|Choose a film and request suggestions",
+      "14|Pass title, data frame, matrix and a limit of five",
+      "41|Return the closest titles after removing the source row",
+      "10|Display the ranked list"
+    ],
+    "flow": [
+      [
+        "Initialize Streamlit",
+        "Cached pipeline available?",
+        "Reuse the existing index and go to title lookup.",
+        "Load film data and compute pairwise scores. A missing file stops initialization."
+      ],
+      [
+        "Normalize query",
+        "Exact title match?",
+        "Use the first matching row and proceed to ranking.",
+        "Try a partial match."
+      ],
+      [
+        "Partial lookup only",
+        "Any matching title?",
+        "Select the first match.",
+        "Raise a lookup error and show feedback in the UI."
+      ],
+      [
+        "Sort scores high to low",
+        "Is this the selected row?",
+        "Discard it, even if another film tied its score.",
+        "Keep this candidate. Return up to five remaining titles."
+      ]
+    ],
+    "note": "The model can work without a user history. The trade-off is that two viewers choosing the same title receive the same ranking.",
+    "projectTitle": "MOVIE RECOMMENDATION SYSTEM"
+  },
+  "edulib": {
+    "id": "edulib",
+    "title": "From a catalogue search to a loan or reservation",
+    "desc": "Track 500+ book records, check availability and manage loans, returns and reservations.",
+    "tags": [
+      "Java",
+      "SQL",
+      "CRUD",
+      "Dashboard"
+    ],
+    "categories": [
+      "Web",
+      "SQL",
+      "Java"
+    ],
+    "game": "Book Stack",
+    "hint": "Move and rotate the falling books to fill three shelves. Use the arrow keys or the controls below.",
+    "metric": "500+",
+    "unit": "Book records",
+    "problem": "A catalogue search only answers half the question. A reader also needs to know whether a book can leave the library today or whether they should reserve it.",
+    "build": "We connected a web dashboard to a relational database. Staff can create, read, update and delete catalogue records. Issuing and returning books changes what readers see when they check availability.",
+    "detail": "Consider a reader searching for a book already on loan. The catalogue still needs to show the book, while the circulation view must offer a reservation. Keeping catalogue information separate from lending activity makes that distinction clear.",
+    "result": "EDUlib managed more than 500 book records and supported availability checks, loans, returns and reservations. Building those operations connected SQL queries to the decisions a librarian makes at the desk.",
+    "next": "Test two simultaneous requests for the final available copy. A conditional database update inside a transaction could ensure only one issue request succeeds.",
+    "layers": [
+      [
+        "Web interface",
+        "Reader view",
+        "Searches titles and checks current availability.",
+        "Library desk",
+        "Maintains records, issues copies and records returns."
+      ],
+      [
+        "Application logic",
+        "Catalogue operations",
+        "Create, read, update and delete book information.",
+        "Circulation operations",
+        "Coordinate issue, return and reservation requests."
+      ],
+      [
+        "Availability",
+        "Copy status",
+        "Distinguishes an available copy from one on loan.",
+        "Reservation status",
+        "Represents a reader waiting for an unavailable title."
+      ],
+      [
+        "Relational model",
+        "Titles and copies",
+        "One title can describe multiple physical copies.",
+        "Readers and loans",
+        "A loan connects a reader to one copy over a period of time."
+      ],
+      [
+        "SQL access",
+        "Read queries",
+        "Combine catalogue details and circulation state for the dashboard.",
+        "Write operations",
+        "Save lending changes and refresh the availability shown to users."
+      ]
+    ],
+    "actors": [
+      "Reader",
+      "Desk",
+      "Catalogue",
+      "Loans",
+      "SQL"
+    ],
+    "steps": [
+      "01|Ask for a particular title",
+      "12|Search the catalogue",
+      "24|Read matching records and availability",
+      "42|Return the title and available copies",
+      "21|Display the available copy at the desk",
+      "13|Request issue for this reader and copy",
+      "34|Recheck availability and record the loan",
+      "43|Return the saved loan state",
+      "31|Show the updated availability",
+      "10|Confirm the issue to the reader",
+      "13|Later, record the returned copy",
+      "34|Close the loan and check pending reservations",
+      "43|Return the updated copy state",
+      "31|Refresh the desk view"
+    ],
+    "flow": [
+      [
+        "Search catalogue",
+        "Matching title found?",
+        "Check available copies.",
+        "Revise the search or add a missing catalogue record."
+      ],
+      [
+        "Choose circulation action",
+        "Copy available?",
+        "Select a copy for issue.",
+        "Offer a reservation. Wait for a return before issuing."
+      ],
+      [
+        "Confirm issue",
+        "Still available at write time?",
+        "Open a loan and refresh the copy status.",
+        "Refresh the listing and offer a different copy or reservation."
+      ],
+      [
+        "Record a return",
+        "Reservation waiting?",
+        "Set aside the copy for the waiting reader.",
+        "Return the copy to general availability."
+      ]
+    ],
+    "note": "The entity relationships illustrate a possible SQL design. Rechecking a copy inside a transaction is a proposed safeguard against two simultaneous issue requests.",
+    "projectTitle": "EDULIB LIBRARY MANAGEMENT"
+  }
+}

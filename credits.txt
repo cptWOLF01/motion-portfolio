@@ -1,0 +1,1 @@
+Keyboard geometry modeled from the supplied Havit keyboard photograph. Key legends drawn in the web renderer.
