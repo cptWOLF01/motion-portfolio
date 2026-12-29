@@ -32,7 +32,6 @@ function openingCount(){
  return stop<0?wordCount:ranks[stop]
 }
 const intro=document.querySelector('h1 span')
-const homeIntro=el('home-intro')
 const lines=[...hero.querySelectorAll('div')]
 const portrait=matchMedia('(max-width:850px) and (orientation:portrait)')
 let progress=0,started=false,layout,oldCount=-1
@@ -43,6 +42,7 @@ document.title='Himanshu Mahire — '+page[0].toUpperCase()+page.slice(1)
 for(const link of document.querySelectorAll('nav a')){
  if(link.textContent.toLowerCase()===page)link.setAttribute('aria-current','page')
 }
+if(page==='home')document.body.dataset.page='home'
 if(plain){
  document.body.className='finished plain'
  document.body.dataset.page=page
@@ -63,20 +63,17 @@ function measure(){
   return [from.left-to.left,from.top+from.height/2-to.top-to.height*scale/2,scale]
  })
  const narrow=portrait.matches
- if(page==='home'){
-  homeIntro.style.top=(hero.offsetTop+hero.offsetHeight/2)+'px'
-  document.body.style.setProperty('--intro-edge',homeIntro.offsetTop+homeIntro.offsetHeight+'px')
- }
+
  const base=board.offsetWidth
  const center=narrow?Math.max(168,h*.245):Math.max(98,h*.373)
  const top=center+Math.min(w*(narrow?.15:.102),h*(narrow?.1:.169))+h*.04
  const overflow=Math.max(0,top+about.offsetHeight-h*.94)
- const opening=page==='about'?openingCount():0
+ const opening=openingCount()
  const readStart=0
  const readEnd=readStart+Math.round((wordCount-opening)*100/1.5)
  const bioExit=readEnd+h*.28
  const gap=Math.max(92,h*.2)
- el('space').style.height=(page==='about'?bioExit+h+gap:h)+'px'
+ el('space').style.height=(bioExit+h+gap)+'px'
  oldCount=-1
  layout={opening,readStart,readEnd,bioExit,w,h,offsets,narrow,base,origin:board.offsetTop+board.offsetHeight/2,top,center,overflow,heroY:hero.offsetTop}
 }
@@ -119,17 +116,16 @@ export function transition(time,dt){
  const {w,h,offsets,narrow,base,origin,top,center,overflow,heroY}=layout
  const split=ease(time/1250)
  const {opening,readEnd}=layout
- const bio=page==='about'
- const target=bio?clamp(scrollY/Math.max(1,readEnd)):0
+ const target=clamp(scrollY/Math.max(1,readEnd))
  progress+=(target-progress)*(1-Math.exp(-dt/125))
  if(Math.abs(progress-target)<.000001)progress=target
- const move=bio?split:0
- const exitScroll=Math.max(0,scrollY-(bio?layout.bioExit:0))
+ const move=split
+ const exitScroll=Math.max(0,scrollY-layout.bioExit)
  const exit=ease(exitScroll/(h*.65))
  const reveal=progress
  const travel=overflow*ease((Math.max(progress,target)-.4)/.6)
  // Move the fixed bio at the same speed as the incoming Achievements heading.
- const lift=travel+(bio?Math.min(exitScroll,h):exit*h*.35)
+ const lift=travel+Math.min(exitScroll,h)
  const scale=mix(1,.91,move)
  hero.style.opacity=1-exit
  hero.style.transform='translateY(-50%) translateY('+((center-heroY)*move-lift)+'px) scale('+scale+')'
@@ -141,14 +137,10 @@ export function transition(time,dt){
  const hint=el('hint')
  hint.style.opacity=ease((time-1050)/550)*(1-exit)*(narrow?1-move:1)
  hint.style.translate='0 '+(-lift)+'px'
- if(!bio){
-  if(homeIntro.inert!==(exit===1))homeIntro.inert=exit===1
-  homeIntro.style.opacity=1-exit
-  homeIntro.style.transform='translateY('+(-lift)+'px)'
- }
- const x=mix(.5,bio&&narrow?.54:.751,split)
- const y=mix(origin,bio?(narrow?h*.54:h*.425):heroY,split)
- const dest=bio?(narrow?Math.min(w*1.03,h*.64):Math.min(w*.65,h*1.12)):Math.min(w*(narrow?.612:.57),h*.95)
+
+ const x=mix(.5,narrow?.54:.751,split)
+ const y=mix(origin,narrow?h*.54:h*.425,split)
+ const dest=narrow?Math.min(w*1.03,h*.64):Math.min(w*.65,h*1.12)
  const width=mix(mix(base,dest,split),narrow?w*.68:dest*.91,move)
  board.style.transform='translate(-50%,0) translate('+((mix(x,narrow?.79:.757,move)-.5)*w)+'px,'+(mix(y,center,move)-lift-origin)+'px) scale('+width/base+')'
  board.style.opacity=1-exit

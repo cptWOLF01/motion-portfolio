@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {defineConfig} from 'vite'
 import {viteSingleFile} from 'vite-plugin-singlefile'
-const credits=['credits.txt',...['matter-js','devicon','@fontsource-variable/space-grotesk'].map(pkg=>'node_modules/'+pkg+'/LICENSE')].map(path=>fs.readFileSync(path,'utf8')).join('\n')
+const credits=['credits.txt','src/fonts/Bricolage-LICENSE.txt',...['matter-js','devicon','@fontsource-variable/space-grotesk'].map(pkg=>'node_modules/'+pkg+'/LICENSE')].map(path=>fs.readFileSync(path,'utf8')).join('\n')
 export default defineConfig({plugins:[viteSingleFile(),{
  name:'credits',
  configureServer(server){

@@ -48,20 +48,23 @@ export function addStory(){
   <div class="switch-art" role="group" tabindex="0" aria-label="Mechanical switch. Drag sideways or use arrow keys to rotate. Home resets the view."><span aria-hidden="true">↔ Drag to rotate</span></div>
  </div>`
  document.getElementById('space').after(story,featuredProjects(),homeProfile())
- document.querySelector('#home-intro .explore').onclick=()=>{
-  story.scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
- }
  const stage=story.querySelector('.story-stage')
  const art=story.querySelector('.switch-art')
+ const board=document.querySelector('#home-intro .model')
+ const intro=document.querySelector('#home-intro')
+ const buildWord=stage.querySelector('.story-copy>div:last-child svg')
+ // Separate the word from the rest of the line for the scroll highlight.
+ for(const path of [...buildWord.children].slice(0,8))path.classList.add('build-letter')
  const rows=[...story.querySelectorAll('.story-copy>div')]
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
  let draw,frame=0,pos=null,last=0,visible=false
  const rowProgress=[]
- let previousEnter=-1
- let yaw=0,angle=0,drag=null
+ let previousEnter=-1,lastScroll=-1
+ let yaw=0,angle=0,drag=null,phase=0,lastPaint=0,previousProgress=-1,previousExit=-1,turn=true
  art.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0)return
+  turn=false
   art.setPointerCapture(e.pointerId)
   drag={id:e.pointerId,start:e.clientX,angle:yaw}
   art.classList.add('dragging')
@@ -76,20 +79,26 @@ export function addStory(){
   art.classList.remove('dragging')
  })
  art.addEventListener('keydown',e=>{
-  if(e.key==='Home')yaw=0
+  if(e.key==='Home'){yaw=0;phase=0;turn=true}
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=(e.key==='ArrowLeft'?-1:1)*Math.PI/8
   else return
+  if(e.key!=='Home')turn=false
   e.preventDefault()
   request()
  })
  function update(now){
   frame=0
   if(!visible||!story.offsetHeight)return
-  if(draw===undefined){
-   draw=createSwitch(art)
-  }
+
   const rect=story.getBoundingClientRect(),h=stage.offsetHeight
   const travel=Math.max(1,rect.height-h)
+  const exit=reduced.matches?0:smooth((innerHeight-rect.top)/(innerHeight*.74))
+  if(exit!==previousExit){
+   previousExit=exit
+   board.style.transform='translateY('+(-exit*38)+'px) rotate('+(-exit*17)+'deg) scale('+(1-.17*exit)+')'
+   intro.style.setProperty('--depart',exit)
+  }
+  if(rect.bottom<=0)return
   const target=-rect.top
   const dt=last?Math.min(56,now-last):16
   last=now
@@ -105,17 +114,42 @@ export function addStory(){
    row.style.transform='translate3d('+((i%2?1:-1)*(1-t)*4)+'%, '+((1-t)*36)+'px,0)'
    row.style.clipPath=t===1?'none':'inset(0 0 '+((1-t)*100)+'% 0)'
   })
-  if(enter!==previousEnter)art.style.opacity=smooth(enter*1.6)
+  if(enter!==previousEnter){
+   art.style.opacity=smooth(enter*1.6)
+   art.style.transform='translate3d(0,'+((1-enter)*12)+'%,0)'
+  }
   previousEnter=enter
-  stage.style.setProperty('--glow',progress)
+  if(previousProgress!==progress){
+   stage.style.setProperty('--glow',progress)
+   buildWord.style.setProperty('--warm',smooth(progress*2)*100+'%')
+   previousProgress=progress
+  }
+  if(rect.top>=innerHeight)return
+  if(draw===undefined)draw=createSwitch(art)
   angle+=reduced.matches?yaw-angle:(yaw-angle)*(1-Math.exp(-dt/50))
-  draw?.(progress,enter,angle)
-  if(Math.abs(yaw-angle)>.001)request()
+  const auto=turn&&!drag&&!reduced.matches&&enter>.1&&rect.bottom>h*.28
+  if(auto)phase+=dt*.00089
+  const moving=Math.abs(yaw-angle)>.001
+  if(!auto||moving||now-lastPaint>30||lastScroll!==scrollY){
+   draw?.(progress,enter,angle+.42*Math.sin(phase)*enter)
+   lastPaint=now
+   lastScroll=scrollY
+  }
+  if(auto||moving)request()
  }
  function request(){if(visible&&!frame)frame=requestAnimationFrame(update)}
  new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting
-  if(!visible){pos=null;last=0}
+  if(!visible){
+   pos=null;last=0
+   if(entry.boundingClientRect?.top>=innerHeight){
+    previousExit=previousProgress=-1
+    board.style.transform=''
+    intro.style.removeProperty('--depart')
+    stage.style.removeProperty('--glow')
+    buildWord.style.removeProperty('--warm')
+   }
+  }
   request()
  },{rootMargin:'150px 0px'}).observe(story)
  new ResizeObserver(request).observe(art)

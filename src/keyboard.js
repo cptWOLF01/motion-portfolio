@@ -124,12 +124,12 @@ function press(code){
  active.set(key,performance.now())
  return true
 }
-function animateKeys(time,spin,dt){
+function animateKeys(time,spin,dt,pose=0){
  if(spin&&!drag&&time-lastDraw>(renderer?14:30)){
-  phase+=Math.min(85,time-lastDraw)*.00039
+  phase+=Math.min(85,time-lastDraw)*(.00039+.00028*pose)
   lastDraw=time
-  autoYaw=spin*(.53+.24*Math.sin(phase))
-  autoPitch=spin*.135*Math.sin(phase*.8)
+  autoYaw=spin*(1-.62*pose)*(.53+.24*Math.sin(phase))
+  autoPitch=pose*.37+spin*(1-.55*pose)*.135*Math.sin(phase*.8)
   dirty=true
  }
  if(!active.size&&!dirty)return

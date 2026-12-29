@@ -1,4 +1,5 @@
 import './theme.js'
+import {setupHome} from './home.js'
 import {showWork} from './work.js'
 import {showAbout,closingLine} from './about.js'
 import {restart,transition,page,plain} from './motion.js'
@@ -9,6 +10,7 @@ const sound=get('sound'), track=get('track'), name=document.querySelector('h1 sp
 const mobile=matchMedia('(max-width:650px)')
 import {setupKeyboard} from './keyboard.js'
 const keyboard=plain?null:setupKeyboard()
+const home=page==='home'?setupHome():null
 let ctx,enabled=false
 function clickKey(char,audible){
  keyboard?.press(char)
@@ -53,6 +55,7 @@ function background(now){
  if(moving)requestFrame()
 }
 function replay(){
+ home?.reset()
  restart()
  keyboard.resetView()
  start=performance.now()
@@ -73,6 +76,7 @@ get('replay').onclick=()=>{
  else {replayBalls();replay()}
 }
 function updateName(){
+ if(home)return
  const text=title.slice(0,typed)
  const next=mobile.matches&&innerHeight>490?text.replace(' ','\n'):text
  if(name.textContent!==next)name.textContent=next
@@ -101,8 +105,8 @@ function frame(now){
   }
  }
  const dt=Math.min(64,now-last||16)
- const spin=transition(elapsed-8300,dt)
- if(spin||elapsed<9900||scrollY===0)keyboard.animateKeys(now,spin,dt)
+ const spin=home?home.update(elapsed,typed):transition(elapsed-8300,dt)
+ if(spin||elapsed<9900||scrollY===0)keyboard.animateKeys(now,spin,dt,home?.pose)
  const moving=simulate(dt,elapsed)
  last=now
  if(moving||spin||elapsed<10400||typed<title.length)requestFrame()

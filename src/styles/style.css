@@ -234,69 +234,7 @@ body[data-page=work] header{background:linear-gradient(#111112 35%,#111112ed 64%
 
 body[data-page=work] #work{z-index:1}
 
-/* Home reveal starts on the same frame as the name and keyboard split. */
-#home-intro{display:none;position:absolute;text-align:left;left:7%;width:86%;padding-top:3.35vh}
-.finished[data-page=home] #home-intro{display:block}
-.finished[data-page=home]>canvas:not(.in-front){mask-image:linear-gradient(transparent var(--intro-edge),black calc(var(--intro-edge) + 6vh))}
-body[data-page=home] #hero{left:6.75%;top:32.5%;font-size:min(7.35vw,12.6vh);letter-spacing:-.045em;line-height:.98}
-#home-intro .explore{
- display:flex;flex-direction:column;gap:6px;width:max-content;height:auto;margin:clamp(12px,5vh,66px) auto 0;
- padding:6px 12px;pointer-events:auto;background:none;border:0;color:#b5bbc4;
- font-size:clamp(11px,.92vw,14px);letter-spacing:.16em;line-height:1.3
-}
-[data-theme=light] #home-intro .explore{color:#555963}
-#home-intro .explore:hover{color:var(--orange)}
-#home-intro .explore svg{width:19px;stroke:currentColor;stroke-width:1.8}
-@media(prefers-reduced-motion:no-preference){
- #home-intro .explore{animation:intro-fade .6s 1.15s backwards}
- #home-intro .explore svg{animation:scroll-cue 2s 1.4s ease-in-out infinite}
- @keyframes scroll-cue{50%{transform:translateY(4px)}}
-}
-@media(max-height:600px){#home-intro .explore{margin-top:1vh;gap:2px}}
-body[data-page=home] #hint{left:53%;top:20%}
-.home-role{border-left:3px solid var(--orange);padding-left:.78em;font:650 min(2.15vw,3.35vh)/1.35 'Space Grotesk Variable';letter-spacing:-.032em}
-#home-intro p{max-width:67ch;color:#c7c7cb;margin:2.2vh 0 0;font:480 min(1.6vw,2.5vh)/1.48 'Space Grotesk Variable';letter-spacing:-.012em;text-wrap:pretty}
-#home-intro ul{display:grid;grid-template-columns:.85fr 1fr 1.25fr .95fr;list-style:none;margin:3.4vh 0 0;padding:0;align-items:center}
-#home-intro li{display:flex;align-items:center;justify-content:center;gap:.8em;font-size:min(1.45vw,2.35vh);font-weight:600;letter-spacing:-.02em;min-height:2.2em}
-#home-intro li+li{border-left:1px solid #ffffff38}
-#home-intro li:first-child{justify-content:start}
-#home-intro svg{width:1.95em;flex:none;stroke:var(--orange);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:no-preference){
- .home-role{animation:role-arrival .85s .45s cubic-bezier(.16,.8,.2,1) backwards}
- #home-intro p{animation:intro-fade .88s .72s ease backwards}
- #home-intro li{animation:specialty-rise .8s .26s cubic-bezier(.18,.78,.22,1) backwards}
- #home-intro li:nth-child(2){animation-delay:.36s}
- #home-intro li:nth-child(3){animation-delay:.46s}
- #home-intro li:nth-child(4){animation-delay:.56s}
- @keyframes specialty-rise{from{opacity:0;transform:translateY(5vh)}}
- @keyframes role-arrival{from{opacity:0;transform:translateX(-8vw)}}
- @keyframes intro-fade{from{opacity:0}}
-}
-@media(max-width:1050px) and (min-height:501px){
- body[data-page=home] #hero{top:max(32.5%,192px)}
-}
-@media(max-width:850px) and (orientation:portrait){
- body[data-page=home] #hero{font-size:9.15vw;left:5%;top:max(27.5%,168px)}
- body[data-page=home] #hint{display:none}
- #home-intro{left:5.5%;width:89%;padding-top:3.7vh}
- .home-role{font-size:4.25vw;padding-left:.55em}
- #home-intro p{font-size:min(3.85vw,2.25vh);margin-top:1.8vh}
- #home-intro ul{grid-template-columns:1fr 1fr;gap:1.4vh 0;margin-top:2.4vh}
- #home-intro li{font-size:3.38vw;gap:.5em;justify-content:start}
- #home-intro li:nth-child(odd){border:none}
- #home-intro li:nth-child(even){padding-left:4vw}
- #home-intro svg{width:1.65em}
-}
-@media(max-height:500px) and (orientation:landscape){
- body[data-page=home] nav{top:10px;width:auto}
- body[data-page=home] nav a{font-size:11px;padding-inline:.8vw}
- body[data-page=home] header>.brand{width:44px}
- body[data-page=home] #sound{font-size:0;gap:0;padding:0 10px}
- body[data-page=home] #hero{top:35%;font-size:11vh}
- body[data-page=home] #hero small{font-size:3.6vh}
- body[data-page=home] #hint{display:none}
- #home-intro ul{margin-top:2vh}
-}
+#home-intro,#home-menu{display:none}
 #study{width:min(90%,1480px);margin:auto;--ink:color-mix(in srgb,var(--accent) 68%,white)}
 #study .case-bar a{margin:0}
 #study .blueprint{background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--accent) 19%,transparent),transparent 72%),linear-gradient(145deg,#151622,#0c0c12)}

@@ -143,7 +143,7 @@ export function createSwitch(host){
  mesh(base,new T.CylinderGeometry(.18,.24,.52,32),resin,0,-.42)
  mesh(base,new T.CylinderGeometry(.31,.25,.24,32),resin,0,-.87)
  host.append(canvas)
- let lastWidth,lastHeight,lastP,lastEnter,lastYaw
+ let lastWidth,lastHeight,lastP,lastEnter,lastYaw,lastLength
  return (p,entrance,yaw=0)=>{
   const w=host.clientWidth,h=host.clientHeight
   if(!w||!h)return
@@ -158,12 +158,12 @@ export function createSwitch(host){
    camera.updateProjectionMatrix()
   }
   const open=ease(p,0,.96),slide=ease(p,.12,.93),uncoil=ease(p,.22,.94)
-  root.rotation.y=yaw+mix(-.64,.42,entrance)+.14*Math.sin(open*Math.PI)
+  root.rotation.y=yaw+mix(-1.08,.42,entrance)+.38*Math.sin(open*Math.PI)
   root.rotation.z=-.12*(1-entrance)
   root.scale.setScalar((1.02+.07*(1-open))*(.85+.15*entrance))
   cap.position.y=.16+2.16*open
   cap.rotation.x=.175*open
-  cap.rotation.y=-.095*open
+  cap.rotation.y=-.32*open
   stem.position.y=-.05+.52*open-.34*slide
   base.position.y=-.64-1.58*slide
   lid.position.y=base.position.y+.31*uncoil
@@ -171,8 +171,11 @@ export function createSwitch(host){
   spring.position.y=base.position.y-.16+.54*uncoil
   const length=stem.position.y-.15-spring.position.y-.49*uncoil
   // Stretch only the helix centreline, preserving circular wire thickness.
-  for(let i=0;i<positions.count;i++)positions.setY(i,original[i*3+1]+Math.floor(i/11)/256*(length-1))
-  positions.needsUpdate=true
+  if(length!==lastLength){
+   lastLength=length
+   for(let i=0;i<positions.count;i++)positions.setY(i,original[i*3+1]+Math.floor(i/11)/256*(length-1))
+   positions.needsUpdate=true
+  }
   wire.frustumCulled=false
   renderer.render(world,camera)
  }

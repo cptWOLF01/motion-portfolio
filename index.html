@@ -26,7 +26,8 @@ try {
  </svg>
 </button>
 <button id="replay" title="Replay intro" aria-label="Replay intro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
-</div><nav aria-label="Main"><a href="./index.html#home">Home</a><a href="./about.html">About</a><a href="./work.html">Work</a><a href="./contact.html">Contact</a><a href="./resume.html">Resume</a><a href="https://himanshu-mahire-arcade.vercel.app/" target="_blank" rel="noopener">Arcade</a></nav></header>
+<button id="home-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+</div><nav id="site-nav" aria-label="Main"><a href="./index.html#home">Home</a><a href="./about.html">About</a><a href="./work.html">Work</a><a href="./contact.html">Contact</a><a href="./resume.html">Resume</a><a href="https://himanshu-mahire-arcade.vercel.app/" target="_blank" rel="noopener">Arcade</a></nav></header>
 <main>
 <div id="keyboard" aria-hidden="true"></div>
 <section>
@@ -37,17 +38,20 @@ try {
 <div id="hero" aria-hidden="true"><small>Hey, I’m</small><div>HIMANSHU</div><div>MAHIRE</div></div>
 <div id="hint">give it a spin <svg viewBox="0 0 54 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 32Q12 -9 43 19M42 6L45 21L29 22"/></svg></div>
 <div id="home-intro">
- <div class="home-role">Software Developer &amp; Game Developer</div>
- <p>I’m a developer and designer from <em>Pune, India</em>. I build interactive software, games and web experiences that bring together <em>technology, creativity and play.</em></p>
- <ul aria-label="Specialties">
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>Full Stack</li>
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M14 26h4"/></svg>Mobile Apps</li>
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7h12q5 0 6 6l2 10q0 6-5 3l-5-5h-8l-5 5q-5 3-5-3l2-10q1-6 6-6Z M8 14h6m-3-3v6m9-2h.4M24 12h.4"/></svg>Game Development</li>
-  <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3Q17 14 28 16 17 18 15 29 13 18 2 16 13 14 15 3Zm11 0v6m-3-3h6"/></svg>Exploring AI</li>
+<div class="meta"><div class="hello">Heyy, I’m</div><span class="rule" aria-hidden="true"></span><span><i></i>Pune, India &nbsp; / &nbsp; <time></time> IST</span><span>Software &amp; Games</span></div>
+<div class="display-name" role="heading" aria-level="1" aria-label="Himanshu Mahire"><svg preserveAspectRatio="none" aria-hidden="true" viewBox="0 -2 446 104" fill="currentColor" fill-rule="evenodd" style="flex-grow:446"><path transform="translate(0)" d="M0 0H23V39H31V0H54V100H31V59H23V100H0Z"/><path transform="translate(57)" d="M0 0H23V100H0Z"/><path transform="translate(83)" d="M0 0H31L37 47L43 0H74V100H54V43L46 100H28L20 43V100H0Z"/><path transform="translate(160)" d="M0 100L12 0H46L58 100H35L34 83H24L23 100ZM25 65H33L29 21Z"/><path transform="translate(221)" d="M0 100V0H23L35 49L34 0H55V100H33L20 48L21 100Z"/><path transform="translate(279)" d="M52 35H30V22Q30 16 26 16Q22 16 22 22V26C22 39 53 42 53 67V76Q53 102 26 102Q0 102 0 77V65H23V78Q23 84 27 84Q31 84 31 78V73C31 60 0 56 0 31V23Q0 -2 26 -2Q52 -2 52 23Z"/><path transform="translate(335)" d="M0 0H23V39H31V0H54V100H31V59H23V100H0Z"/><path transform="translate(392)" d="M0 0H23V78Q23 84 27 84Q31 84 31 78V0H54V76Q54 102 27 102Q0 102 0 76Z"/></svg><svg preserveAspectRatio="none" aria-hidden="true" viewBox="0 -2 347 104" fill="currentColor" fill-rule="evenodd" style="flex-grow:347"><path transform="translate(0)" d="M0 0H31L37 47L43 0H74V100H54V43L46 100H28L20 43V100H0Z"/><path transform="translate(77)" d="M0 100L12 0H46L58 100H35L34 83H24L23 100ZM25 65H33L29 21Z"/><path transform="translate(138)" d="M0 0H23V39H31V0H54V100H31V59H23V100H0Z"/><path transform="translate(195)" d="M0 0H23V100H0Z"/><path transform="translate(221)" d="M0 0H28Q53 0 53 23V32Q53 46 42 49Q53 52 53 66V89Q53 96 54 100H31Q30 96 30 89V66Q30 59 25 59H23V100H0ZM23 18V40H25Q31 40 31 33V25Q31 18 25 18Z"/><path transform="translate(278)" d="M0 0H45V20H23V39H43V58H23V80H45L43 100H0Z"/><path transform="translate(326)" d="M0 79H21V100H0Z"/></svg></div>
+<div class="feature">
+<h2>From playing games<br><em>to <span>building</span> them.</em></h2>
+<div class="model"></div>
+<div class="hero-links"><a class="work" href="./work.html">Work<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="contact" href="./contact.html">Contact<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</div>
+<p class="bio">I’m a developer and designer from <em>Pune, India.</em> I build interactive software,<br> games and web experiences that bring together <em>technology, creativity and play.</em></p>
+<ul aria-label="Specialties">
+  <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M19 5l-6 22"/></svg>Full Stack</span></li>
+  <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M14 26h4"/></svg>Mobile Apps</span></li>
+  <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 7h12q5 0 6 6l2 10q0 6-5 3l-5-5h-8l-5 5q-5 3-5-3l2-10q1-6 6-6Z M8 14h6m-3-3v6m9-2h.4M24 12h.4"/></svg>Game Development</span></li>
+  <li><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3Q17 14 28 16 17 18 15 29 13 18 2 16 13 14 15 3Zm11 0v6m-3-3h6"/></svg>Exploring AI</span></li>
  </ul>
- <button type="button" class="explore">SCROLL TO EXPLORE
-  <svg viewBox="0 0 24 20" aria-hidden="true" stroke-linejoin="round"><path d="m5 3 7 7 7-7M5 10l7 7 7-7"/></svg>
- </button>
 </div>
 <article id="about" aria-label="About me">
 I’m a <em>Software Developer</em> <img src="./node_modules/devicon/icons/java/java-original.svg" alt=""> and <em>Game Developer</em> <img class="unity" src="./node_modules/devicon/icons/unity/unity-plain.svg" alt=""> based in <svg viewBox="0 0 24 24" stroke="var(--orange)" fill="none" stroke-width="2"><path d="M12 22Q4 13 4 9a8 8 0 0 1 16 0q0 4-8 13Z"/><circle cx="12" cy="9" r="3"/></svg> Pune, India. My journey started at the age of 10 with a love for video games and a growing curiosity about how they were built. Today, I explore the world of <img src="./node_modules/devicon/icons/react/react-original.svg" alt=""> <mark>web development</mark>, <img src="./node_modules/devicon/icons/flutter/flutter-original.svg" alt=""> <mark>mobile applications</mark> and <em class="pink">artificial intelligence</em>. I enjoy designing systems, solving complex problems and creating experiences that feel intuitive and engaging. Beyond the screen, you’ll find me competing in hackathons, playing <svg viewBox="0 0 24 24" stroke="var(--orange)" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7l5 4-2 6H9l-2-6zM12 7V2M7 11l-5-1m20 0-5 1m-8 6-3 3m9-3 3 3"/></svg> football or exploring my next big idea. I’m constantly learning, experimenting and pushing my limits. For me, <em>building software</em> is where creativity meets engineering and <em class="pink">imagination becomes reality.</em>
