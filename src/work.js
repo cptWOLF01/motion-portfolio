@@ -309,7 +309,7 @@ export function showWork(){
   posterFor(card,i,repo)
   card.innerHTML=`<div class="project-top"><h2>${name}</h2><div class="stack">${stack}</div></div>
    <div class="project-grid">
-    <div class="cover" aria-hidden="true"></div>
+    <a class="cover" href="${href(repo)}" aria-label="View ${name} case study"></a>
     <div class="detail">
      <div class="visual"><canvas aria-hidden="true"></canvas><button class="toggle"></button></div>
      <p>${summaries[i]}</p>

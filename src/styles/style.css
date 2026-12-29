@@ -180,6 +180,9 @@ body[data-page=work] header{background:linear-gradient(#111112 35%,#111112ed 64%
 .stack{font:550 clamp(15px,1.1vw,26px)/1.4 'Space Grotesk Variable';color:#b5bbc4;margin-top:.32em;letter-spacing:-.018em}
 .project-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:1vw;align-items:start}
 .cover{overflow:hidden;position:relative;background:#18181a;aspect-ratio:1.5}
+.project-grid>a.cover{display:block;transition:filter .25s}
+.project-grid>a.cover:hover{filter:brightness(1.1)}
+.project-grid>a.cover:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .cover:before{content:'';position:absolute;inset:0;background-image:var(--art);background-size:200% 300%;background-position:100% var(--row);transform:scale(1.02)}
 [data-poster=traffic] .cover:before{background-size:cover;background-position:center;transform:none}
 [data-poster=print] .cover:before{background-size:100% 291.47%;background-position:50% 55.36%;transform:none}
