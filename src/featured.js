@@ -1,24 +1,26 @@
 import './styles/featured.css'
 import {featuredData} from './work.js'
-const words=['FAIR PLAY','SENTINEL','ROAD SCAN']
+const words=['FAIR PLAY','SENTINEL','FLOW FORGE','ROAD SCAN']
 const url=repo=>'./project.html?project='+encodeURIComponent(repo)
-const art=i=>'<span class="art" style="--row:'+i*50+'%"></span>'
+const art=i=>i===2?'<span class="art flow-art"></span>':'<span class="art" style="--row:'+(i===3?2:i)*50+'%"></span>'
 const features=[
  {type:'Game systems',angle:-5,summary:'Builds two teams of five using player skill, confidence in each rating and time spent waiting for a match.',stack:['Java','Spring Boot'],color:'#76b9ff',tint:'#102e57'},
  {type:'Drone video analysis',angle:4,summary:'Summarizes drone footage and links repeat vehicle visits using plate evidence. Ask when a truck returned and jump to the original frames.',stack:['Python','OpenCV','FastAPI','SQLite'],color:'#ff7468',tint:'#531b1d'},
+ {type:'Workflow automation',angle:-5,summary:'Draft a workflow in plain language, simulate it with sample events and trace each step from trigger to delivery.',stack:['Java','Spring Boot','React','PostgreSQL'],color:'#65ffda',tint:'#09443e'},
  {type:'Computer vision',angle:-3,summary:'Combines repeated dashcam sightings into one mapped pothole, then uses the reports to compare road quality across routes.',stack:['Python','YOLO','OpenCV','GPS'],color:'#ffdb36',tint:'#4a3806'}
 ]
 function scenery(i){
  const pattern=[
   '<g transform="rotate(-16 600 240)"><ellipse cx="600" cy="240" rx="600" ry="180"/><ellipse cx="600" cy="240" rx="573" ry="163" stroke-dasharray="2 6"/><ellipse cx="600" cy="240" rx="504" ry="129"/></g>',
   '<circle cx="600" cy="240" r="340"/><circle cx="600" cy="240" r="433" stroke-dasharray="2 6" stroke-width="6"/><circle cx="600" cy="240" r="454"/><path d="M600 0V480M0 240H1200M130 0L1070 480M130 480L1070 0"/>',
+  '<path d="M0 240H600C840 240 800 86 980 86H1200M600 240H1200M600 240C840 240 800 394 980 394H1200" stroke-width="2" stroke-dasharray="6 5"/><circle cx="124" cy="240" r="35"/><circle cx="1080" cy="86" r="25"/><circle cx="1080" cy="394" r="25"/>',
   '<path d="M-60 505L435 0M765 0L1260 505M-30 505L465 0M735 0L1230 505"/><path d="M60 505L507 0M693 0L1140 505" stroke-dasharray="36 23" stroke-width="5"/>'
  ]
  return '<svg class="graphic" aria-hidden="true" viewBox="0 0 1200 480" fill="none" stroke="currentColor" preserveAspectRatio="none">'+pattern[i]+'</svg>'
 }
 function createSlide(scene,i){
  const [name,,,,repo]=featuredData[i],f=features[i],word=words[i]
- const icon={Java:'java','Spring Boot':'spring',Python:'python',OpenCV:'opencv',FastAPI:'fastapi',SQLite:'sqlite'}
+ const icon={React:'react',PostgreSQL:'postgresql',Java:'java','Spring Boot':'spring',Python:'python',OpenCV:'opencv',FastAPI:'fastapi',SQLite:'sqlite'}
  const tags=f.stack.map(t=>'<span>'+(icon[t]?'<img alt="" src="./tech/'+icon[t]+'.svg">':'')+t+'</span>').join('')
  const slide=document.createElement('article')
  slide.className='slide'
@@ -28,7 +30,7 @@ function createSlide(scene,i){
    ${scenery(i)}
    <svg class="letters" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none"><text x="27" y="166" textLength="1146" lengthAdjust="spacingAndGlyphs">${word}</text></svg>
    ${art(i)}
-   <small>Selected work</small><small class="index">${i===2?'Experience ↓':'Scroll ↓'}</small>
+   <small>Selected work</small><small class="index">${i===featuredData.length-1?'Experience ↓':'Scroll ↓'}</small>
   </a>
   <div class="project-info">
    <div><span class="kind">${f.type}</span><h2>${name}</h2></div>
@@ -66,6 +68,8 @@ export function featuredProjects(){
  </div></div>`
  const scene=root.querySelector('.take'),stage=root.firstElementChild
  const slides=featuredData.map((_,i)=>createSlide(scene,i))
+ const total=slides.length
+ root.style.setProperty('--slide-count',total)
  const indicator=root.querySelector('.project-progress')
  const count=root.querySelector('.project-count')
  const compact=matchMedia('(max-height:560px)')
@@ -88,7 +92,7 @@ export function featuredProjects(){
    })
   }
   current=i
-  count.textContent='0'+(i+1)+' / 03'
+  count.textContent=[i+1,total].map(n=>String(n).padStart(2,'0')).join(' / ')
   root.style.setProperty('--ink',features[i].color)
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  }
@@ -109,7 +113,7 @@ function paintTour(value){
   if(slide.hidden!==hidden)slide.hidden=hidden
   if(compact.matches){
    for(const node of [plate,art,graphic,letters,...info])node.removeAttribute('style')
-   art.style.setProperty('--row',i*50+'%')
+   art.style.setProperty('--row',(i===3?2:i)*50+'%')
    return
   }
   if(offset>=1)return
@@ -131,7 +135,7 @@ function paintTour(value){
 
  function travel(){return Math.max(1,root.offsetHeight-stage.offsetHeight)}
  function jump(i){
-  const top=scrollY+root.getBoundingClientRect().top+travel()*((i+3)%3)/2
+  const top=scrollY+root.getBoundingClientRect().top+travel()*((i+total)%total)/(total-1)
   window.scrollTo({top,behavior:reduce.matches?'instant':'smooth'})
  }
  function update(){
@@ -139,7 +143,7 @@ function paintTour(value){
   if(!visible||!root.offsetHeight)return
   const bounds=root.getBoundingClientRect()
   document.body.classList.toggle('over-projects',bounds.top<120&&bounds.bottom>0)
-  const progress=2*clamp(-bounds.top/travel())
+  const progress=(total-1)*clamp(-bounds.top/travel())
   if(position!==progress||refresh)paintTour(progress)
   refresh=false
  }

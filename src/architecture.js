@@ -82,3 +82,13 @@ export const maps = [
   description:'The URL selects a direct case study or the interactive room. Playable cards use either the canvas loop or React puzzle state, with scores recorded separately.'
  }
 ]
+
+maps.splice(9,0,{
+ zones:['Authoring','Access','Orchestration','Durable state','Execution'],
+ nodes:{A:'user|Workflow author|Prompt or canvas',B:'grid|React Flow|Visual editor',C:'chip|Draft generator|Rules or local Qwen3',D:'db|Versions|PostgreSQL',E:'server|Quartz|Scheduled runs',
+ F:'user|Event source|Signed webhook',G:'key|Nginx|HTTP and SSE',H:'server|Spring Boot API|Validate and enqueue',I:'db|Job queue|PostgreSQL',J:'chip|Worker|Time-limited lease',
+ K:'user|Operator|Replay or review',L:'chart|Run timeline|React',M:'server|Event stream|Server-sent events',N:'db|Run history|Step checkpoints',O:'grid|Connectors|HTTP and email'},
+ edges:'AB edit,BC prompt,CB draft,BG publish,FG event,GH HTTP,HD version,HI job,EI trigger,JI claim,JO execute,JN save,NM events,ML SSE,LK review',
+ description:'The editor and webhooks share one API. A separate worker claims jobs from PostgreSQL. Saved checkpoints power the timeline and recovery.',
+ details:{C:'The generator returns an inactive draft. The author can test it before publication.',I:'A lease lets the worker claim a job without keeping a transaction open throughout the run.',N:'The timeline reads saved events. Replaying a run does not resend messages.'}
+})

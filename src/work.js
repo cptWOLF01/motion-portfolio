@@ -32,6 +32,26 @@ function draw(t){
  haze.addColorStop(0,hot+'24');haze.addColorStop(1,'#ff531500')
  g.fillStyle=haze;g.fillRect(-320,-320,640,640)
  for(let i=-480;i<=480;i+=30)for(let j=-360;j<=360;j+=30)dot(i,j,1,'#ffffff23')
+ if(index===9){
+ const a=Math.floor(t/4)%3,p=t%4/4,yy=(a-1)*128
+ const status=['PAID','FAILED','OTHER'][a]
+ const node=(x,y,width,name,on)=>{
+ box(x-width/2-2,y-36,width+4,72,on?hot:'#457069',13)
+ box(x-width/2,y-34,width,68,on?'#103b35':'#101d1c',11)
+ label(name,x,y+7,on?hot:'#a0b9b3',21)
+ }
+ for(let n=-1;n<2;n++){
+ const y=n*128
+ g.beginPath();g.moveTo(-180,0);g.lineTo(-30,0);g.bezierCurveTo(90,0,15,y,165,y);g.strokeStyle=y===yy?hot:'#42615e';g.lineWidth=3;g.stroke()
+ node(177,y,177,['Receipt','Failure mail','Log only'][n+1],y===yy&&p>.73)
+ }
+ const u=Math.min(1,p/.82),q=Math.max(0,(u-.4)/.6)
+ glow(u<.4?-183+153*u/.4:-30+360*q*(1-q)**2+135*q*q*(1-q)+195*q**3,yy*q*q*(3-2*q),8)
+ node(-188,0,153,'Webhook',true);node(-30,0,104,'Route',p>.25)
+ label('PAYMENT  /  '+status,0,-184,hot,22)
+ label(p>.73?'STEP COMPLETE':'ROUTING EVENT',0,211,hot,20)
+ return
+ }
  const z=t*.85,duration=index===1?3.8:index===7?3.6:2.5,phase=t%(duration*3),stage=Math.floor(phase/duration)
  const steps=[
  ['QUEUE · 10 PLAYERS','BALANCING TEAMS','MATCH READY'],
@@ -230,17 +250,24 @@ const summaries=[
  'Check symptoms, ask the AI chatbot about home remedies and book a checkup with a doctor, all in one place.',
  'Pick a film to find five similar titles. The app compares cast, directors, genres and keywords without needing a viewing history.'
 ]
+data.push(['FlowForge AI','Workflow automation','Java · Spring Boot · React · PostgreSQL','','flowforge-ai'])
+colors.push('#5fffd1')
+summaries.push('Turn a prompt into a workflow, test it with sample data and publish it. Follow each step as it runs and inspect failures before retrying.')
+studies.push(['','A worker claims each job for a limited time. It saves progress after each step so another worker can recover interrupted runs.','The editor receives progress over server-sent events. Replaying the timeline reads saved events without sending another email.'])
  const href=repo=>'./project.html?project='+encodeURIComponent(repo)
  function posterFor(card,i,repo){
   card.id=repo
   card.style.setProperty('--accent',colors[i])
+  if(i===9){card.dataset.poster='flow';card.style.setProperty('--art','url(./flow.svg)');return}
   const asset=i<6?'pair-'+(Math.floor(i/3)+1):i===6?'traffic':'print'
   card.style.setProperty('--art','url(./'+asset+'.png)')
   card.dataset.poster=asset
   card.style.setProperty('--row',(i%3)*50+'%')
  }
 
-export const featuredData=data.slice(0,3)
+// Keep the original indices for diagrams, animations and poster sprites.
+const workOrder=[0,1,9,2,3,4,5,6,7,8]
+export const featuredData=workOrder.slice(0,4).map(i=>data[i])
 
 export function showWork(){
  const work=document.querySelector('#work')
@@ -277,7 +304,7 @@ export function showWork(){
   observer.observe(card)
  }
  const selected=new URLSearchParams(location.search).get('project')
- const index=selected===arcadeRepo?9:data.findIndex(row=>row[4]===selected)
+ const index=selected===arcadeRepo?data.length:data.findIndex(row=>row[4]===selected)
  if(index>=0){
   const [name,,stack,,repo]=data[index]||['Retro Arcade Portfolio','','','',arcadeRepo]
   document.title=name+' | Himanshu Mahire'
@@ -287,12 +314,12 @@ export function showWork(){
   study.style.setProperty('--accent',colors[index]||'#ceadff')
   work.append(study)
   renderStudy(study,index,name,stack,'https://github.com/cptWOLF01/'+repo,summaries[index],studies[index])
-  if(index<9)previewFor(study.querySelector('.visual'),index,name)
+  if(index<data.length)previewFor(study.querySelector('.visual'),index,name)
   const more=document.createElement('div')
   more.className='more-work'
   more.innerHTML='<div><h3>View More Work</h3><a href="./work.html">View all →</a></div>'
   for(const offset of [1,2]){
-   const j=((index%10)+offset)%data.length
+   const j=workOrder[(workOrder.indexOf(index)+offset)%workOrder.length]
    const [title,,,,slug]=data[j]
    const link=document.createElement('a')
    link.href=href(slug)
@@ -302,7 +329,8 @@ export function showWork(){
   }
   study.append(more)
  }else{
- data.forEach(([name,category,stack,,repo],i)=>{
+ workOrder.forEach(i=>{
+  const [name,,stack,,repo]=data[i]
   const url='https://github.com/cptWOLF01/'+repo
   const card=document.createElement('article')
   card.className='project'

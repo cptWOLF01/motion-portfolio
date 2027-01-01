@@ -184,7 +184,7 @@ body[data-page=work] header{background:linear-gradient(#111112 35%,#111112ed 64%
 .project-grid>a.cover:hover{filter:brightness(1.1)}
 .project-grid>a.cover:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .cover:before{content:'';position:absolute;inset:0;background-image:var(--art);background-size:200% 300%;background-position:100% var(--row);transform:scale(1.02)}
-[data-poster=traffic] .cover:before{background-size:cover;background-position:center;transform:none}
+[data-poster=flow] .cover:before,[data-poster=traffic] .cover:before{background-size:cover;background-position:center;transform:none}
 [data-poster=print] .cover:before{background-size:100% 291.47%;background-position:50% 55.36%;transform:none}
 #Movie-Recommendation-System .cover:before{background-size:100% 342.86%;background-position:50% 100%}
 .detail .visual{background:#101011;aspect-ratio:1.65}

@@ -62,6 +62,21 @@ const monkey={
 }
 const cases=[match,sentinel,arcade.pothole,monkey,arcade.ticket,arcade.edulib,arcade.ble,arcade.health,arcade.movie,arcade.site]
 const extras=[[],['OpenCV','YOLO','SQLite','FastAPI'],[],[],[],['Spring Boot'],['Android'],['Python'],['Python'],[]]
+extras.splice(9,0,['TypeScript','Docker'])
+cases.splice(9,0,{
+ id:'flowforge-ai',repo:true,title:'From a draft to a recoverable run',metric:'100/100',unit:'mock runs completed',
+ desc:'FlowForge AI is a visual workflow builder. For example, one payment webhook can send a receipt, notify the customer of a failure or simply record an unknown status.',
+ problem:'If a worker stops just after sending an email, starting over could send a duplicate. The operator needs to see which actions finished and which deliveries are uncertain.',
+ build:'Start with a blank canvas or describe the workflow in plain language. Local rules or an optional Qwen3 model produce an inactive draft. Simulate it with mock inputs, inspect the route and publish when ready.',
+ detail:'Manual runs, signed webhooks and Quartz schedules feed a PostgreSQL queue. Separate workers execute the steps. If delivery is uncertain, a person reviews the action before retrying it.',
+ result:'In a local test, one API and a worker with 12 execution slots completed all 100 concurrent mock workflows in 5.835 seconds, including client polling. The test used simulated endpoints.',
+ next:'Measure queue wait separately from execution time. Under the burst, dispatch latency at the 95th percentile rose from 30 ms at low load to 968 ms.',
+ note:'Drafting and execution are separate. Generating a workflow cannot activate it or send a message.',
+ layers:[['Design','React Flow','Build a graph','Local AI','Suggest an inactive draft'],['Publish','Spring Boot','Validate the graph','PostgreSQL','Store a version'],['Execute','Worker','Claim a lease','Connectors','Perform actions'],['Monitor','Checkpoints','Record progress','SSE','Stream saved events']],
+ actors:['Webhook','API','PostgreSQL','Worker','Mail service'],
+ steps:['01|Send signed paid event','12|Store run and job','21|Confirm queued run','10|Acknowledge request','32|Claim job lease','23|Return version and input','32|Record paid branch','34|Send receipt','43|Confirm delivery','32|Save completion','21|Read timeline events'],
+ flow:[['Publish','Does the draft pass validation?','Activate this version.','Return the draft for correction.'],['Webhook','Is the signature valid?','Queue the event.','Reject the request.'],['Claim','Is a worker available?','Lease the job.','Keep waiting in the queue.'],['Route','Is the status paid?','Send a receipt.','Email on failure. Log other states.'],['Delivery','Is delivery confirmed?','Save the completed step.','Review uncertain delivery before retrying.']]
+})
 const icons={'Spring Boot':'spring','React Native':'react',Tailwind:'tailwindcss'}
 const symbols={
  BLE:'M5 6l12 11-5 5V2l5 5L5 18',

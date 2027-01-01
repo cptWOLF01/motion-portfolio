@@ -127,7 +127,7 @@ function sequence(d){
  return [1200,height,lanes.join('')+messages.join('')]
 }
 // Y or N continues to the next decision. B rejoins both outcomes. Other paths exit or retry.
-const branches=['YBY','YBYYBB','BYBY','BBY','YYYYY','YYYY','YYBY','YBYY','BNYB','NNBNB']
+const branches=['YBY','YBYYBB','BYBY','BBY','YYYYY','YYYY','YYBY','YBYY','BNYB','YYYYY','NNBNB']
 function flow(d,index){
  let body='<rect x="530" y="8" width="140" height="44" rx="22"/>'+label(600,30,'Start')+arrow('M600 52V90')
  d.flow.forEach(([stage,question,yes,no],i)=>{
@@ -141,7 +141,7 @@ function flow(d,index){
    if(index===1&&j&&(i===2||i===3)){
     const lane=i===2?1180:1150
     body+=arrow('M1130 '+y+'H'+lane+'V1321H600V1380')
-   }else if(!j&&((index===8&&i===1)||(index===9&&i===1))){
+   }else if(!j&&((index===8&&i===1)||(index===10&&i===1))){
     // A direct title match skips partial lookup. A return URL skips the room.
     body+=arrow('M70 '+y+'H30V'+(y+385)+'H600V'+(y+444))
    }else if(next&&i<d.flow.length-1){
